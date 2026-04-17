@@ -5,11 +5,12 @@
 package com.dev.wildycraft.client.model;
 
 import net.minecraft.client.model.ModelBase;
+import net.minecraft.client.model.ModelBiped;
 import net.minecraft.client.model.ModelBox;
 import net.minecraft.client.model.ModelRenderer;
 import net.minecraft.entity.Entity;
 
-public class ModelNosepeg extends ModelBase {
+public class ModelNosepeg extends ModelBiped {
 	private final ModelRenderer LeftPeg;
 	private final ModelRenderer RightPeg;
 

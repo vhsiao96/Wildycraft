@@ -1,4 +1,4 @@
-package wildycraft.client;
+package com.dev.wildycraft.client;
 
 import java.io.IOException;
 
@@ -7,22 +7,23 @@ import io.netty.buffer.ByteBufInputStream;
 import net.minecraft.client.Minecraft;
 import net.minecraft.entity.player.EntityPlayer;
 import net.minecraft.world.World;
+import net.minecraftforge.fml.common.eventhandler.SubscribeEvent;
+import net.minecraftforge.fml.common.network.ByteBufUtils;
+import net.minecraftforge.fml.common.network.FMLNetworkEvent;
 import wildycraft.ExtendedPlayerRS;
 import wildycraft.ServerPacketHandler;
-import cpw.mods.fml.common.eventhandler.SubscribeEvent;
-import cpw.mods.fml.common.network.ByteBufUtils;
-import cpw.mods.fml.common.network.FMLNetworkEvent;
+
 
 public class ClientPacketHandler extends ServerPacketHandler {
 	@SubscribeEvent
 	public void onClientPacket(FMLNetworkEvent.ClientCustomPacketEvent event) {
-		ByteBufInputStream dis = new ByteBufInputStream(event.packet.payload());
-		ByteBuf buf = event.packet.payload();
+		ByteBufInputStream dis = new ByteBufInputStream(event.getPacket().payload());
+		ByteBuf buf = event.getPacket().payload();
 		EntityPlayer p;
 		try {
-			p = Minecraft.getMinecraft().thePlayer.worldObj.getPlayerEntityByName(dis.readUTF());
+			p = Minecraft.getMinecraft().player.world.getPlayerEntityByName(dis.readUTF());
 			if(p != null){
-				World world = p.worldObj;
+				World world = p.world;
 
 				int x = (int) p.posX;
 				int y = (int) p.posY;

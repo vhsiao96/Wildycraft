@@ -1,5 +1,7 @@
-package wildycraft.client;
+package com.dev.wildycraft.client;
 
+import com.dev.wildycraft.client.model.*;
+import net.minecraftforge.fml.client.registry.RenderingRegistry;
 import wildycraft.RSKeyHandler;
 import wildycraft.RSRenderEvent;
 import wildycraft.RSRenderHandEvent;
